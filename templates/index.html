@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <title>Gutenberg RAG</title>
+</head>
+<body>
+
+    <header>
+        <h1>Gutenberg RAG System</h1>
+    </header>
+
+    <!-- File Upload Form -->
+    <div class="form-container">
+        <h2>Upload a File:</h2>
+        <form action="" method="post" enctype="multipart/form-data">
+            <input type="file" name="upload" accept=".txt">
+            <button type="submit">Upload File</button>
+        </form>
+    </div>
+
+    <!-- List of Books -->
+    <div class="list">
+        <h2>List of Books in the Database:</h2>
+        <ul>
+            {% for filename in filenames %}
+                <li>{{ filename }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- RAG Query Form -->
+    <div class="form-container">
+        <h2>Query with RAG:</h2>
+        <form action="" method="post">
+            <input type="text" name="query_rag" placeholder="Enter Question" required>
+            <button type="submit">Ask RAG</button>
+        </form>
+    </div>
+
+    <!-- OpenAI Query Form -->
+    <div class="form-container">
+        <h2>Query OpenAI Directly:</h2>
+        <form action="" method="post">
+            <input type="text" name="query_openai" placeholder="Enter Question" required>
+            <button type="submit">Ask OpenAI</button>
+        </form>
+    </div>
+
+    <!-- Compare Summaries Form -->
+    <div class="form-container">
+        <h2>Compare Summaries:</h2>
+        <form action="" method="post">
+            <textarea name="baseline_summary" placeholder="Enter Baseline Summary" rows="4" required></textarea>
+            <button type="submit" name="compare_summaries">Compare</button>
+        </form>
+    </div>
+
+    <!-- Display Response for RAG -->
+    <div class="response">
+        <h2>Response from RAG:</h2>
+        {% if response_text_rag %}
+            <p>{{ response_text_rag }}</p>
+        {% else %}
+            <p>No response from RAG.</p>
+        {% endif %}
+    </div>
+
+    <!-- Display Response for OpenAI -->
+    <div class="response">
+        <h2>Response from OpenAI:</h2>
+        {% if response_text_openai %}
+            <p>{{ response_text_openai }}</p>
+        {% else %}
+            <p>No response from OpenAI.</p>
+        {% endif %}
+    </div>
+
+    <!-- Display Comparison Results -->
+    <div class="comparison-results">
+        <h2>Comparison Results:</h2>
+        {% if comparison_results %}
+            <pre>{{ comparison_results }}</pre>
+        {% else %}
+            <p>No comparison results available.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>

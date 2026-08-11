@@ -1,0 +1,24 @@
+# secrets - never commit
+.env
+*.key
+*.pem
+serviceAccountKey.json
+
+# regenerable artifacts (excluded from this copy on purpose)
+chroma/
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

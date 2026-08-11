@@ -1,0 +1,81 @@
+/* Google Fonts */
+@import url(https://fonts.googleapis.com/css?family=Anonymous+Pro);
+
+/* Global */
+html {
+    min-height: 100%;
+}
+
+body {
+    font-family: 'Anonymous Pro', monospace;
+    background-color: #000000;
+    font-size: 16px;
+    color: #00ff00;
+}
+
+/* List */
+.list {
+    float: right;
+    margin-left: auto;
+    margin-right: 0;
+}
+
+/* General Form Container Style */
+.form-container {
+    display: flex;
+    align-items: center;
+    background-color: #000000; /* Matches the background color */
+    margin-bottom: 20px; /* Add some space below each form */
+}
+
+.form-container h2 {
+    color: #00ff00; /* Match the heading color */
+    margin-right: 10px; /* Space between heading and form */
+    white-space: nowrap; /* Prevent heading from wrapping */
+    font-family: 'Anonymous Pro', monospace; /* Matching font family */
+    font-size: 16px; /* Ensure font size is consistent */
+}
+
+.form-container form {
+    display: flex;
+    align-items: center;
+}
+
+.form-container form input,
+.form-container form button {
+    border: 1px solid #00ff00; /* Matching border color */
+    padding: 5px; /* Padding inside form elements */
+    background-color: #000000; /* Background color for form elements */
+    color: #00ff00; /* Text color for form elements */
+    font-family: 'Anonymous Pro', monospace; /* Matching font family */
+    font-size: 14px; /* Font size for consistency */
+    margin: 5px;
+}
+
+.form-container form input::placeholder {
+    color: white; /* Placeholder text color */
+}
+
+.form-container form button {
+    cursor: pointer; /* Pointer cursor on hover */
+    background-color: #00ff00; /* Background color for buttons */
+    color: #000000; /* Text color for buttons */
+    border: 1px solid #00ff00; /* Border color for buttons */
+    font-weight: bold; /* Bold text for buttons */
+}
+
+.form-container form button:hover {
+    background-color: #000000; /* Background color on hover */
+    color: #00ff00; /* Text color on hover */
+}
+
+.form-container form input[type="text"] {
+    width: 400px; /* Fixed width for input fields, adjust as needed */
+    height: 25px;
+    max-width: 100%; /* Make input responsive to container width */
+}
+
+.form-container form button {
+    width: auto; /* Adjust width for buttons if needed */
+    padding: 10px 20px; /* Add padding to buttons */
+}
